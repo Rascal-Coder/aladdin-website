@@ -131,13 +131,13 @@
    */
   const codeEl = $('#codeType');
   const codeLines = [
-    '<span class="c"># ship a model to the planet</span>',
-    '<span class="k">$</span> aladdin deploy <span class="s">qwen/Qwen3-32B</span> \\',
-    '    --regions <span class="s">all</span> --min-warm <span class="s">2</span>',
+    '<span class="c"># connect a cloud and its models</span>',
+    '<span class="k">$</span> aladdin connect <span class="s">aws/prod-account</span> \\',
+    '    --guard <span class="s">model</span> --regions <span class="s">all</span>',
     '',
-    '<span class="g">✓</span> compiled for H200 · fp8',
-    '<span class="g">✓</span> live in 42 regions · 1m 48s',
-    '<span class="k">→</span> https://acme.aladdin.run/v1',
+    '<span class="g">✓</span> identity graph mapped · 3.2k principals',
+    '<span class="g">✓</span> sensors live in 42 regions · 1m 48s',
+    '<span class="k">→</span> https://acme.aladdin.run',
   ];
   const typeCode = async () => {
     while (true) {
@@ -256,15 +256,15 @@
    */
   (() => {
     const Q = [
-      ['We moved 14 models in a weekend. <b>p95 dropped from 410 ms to 62 ms</b> and our on-call rotation finally got quiet.', 'Priya Raman', 'Head of Infra, Vesper AI', '1494790108377-be9c29b29330', 1],
-      ['The model router alone paid for Aladdin. We send easy prompts to a small model and saved 48% in the first month.', 'Marcus Lee', 'CTO, Kite Labs', '1500648767791-00dcc994a43e'],
-      ['I keep waiting for the cold start. It never comes.', 'Sofia Alvarez', 'Staff Engineer, Northwind', '1438761681033-6461ffad8d80'],
-      ['Our users in Jakarta used to get 1.4 s first tokens. Now it is <b>under 90 ms.</b> Same model, same code.', 'Arif Hakim', 'Founder, Monogram', '1507003211169-0a1dd7228f2d'],
-      ['Aladdin is the first infra vendor our security team approved in one meeting. Zero retention by default helped.', 'Hannah Becker', 'VP Engineering, Helix', '1534528741775-53994a69daeb'],
-      ['Black Friday traffic tripled and the dashboard just showed GPUs appearing in the right regions <b>ten minutes early.</b>', 'Tom Okafor', 'Platform Lead, Arcadia', '1506794778202-cad84cf45f1d', 1],
-      ['Traces down to the prefill step. We found a 600-token system prompt that was costing us $9k a month.', 'Lena Novak', 'ML Engineer, Quanta', '1544005313-94ddf0286df2'],
-      ['Switching was literally a base URL change. Our OpenAI client code did not notice.', 'Diego Castro', 'Engineer, parallel', '1472099645785-5658abf4ff4e'],
-      ['Finally a bill I can explain to finance. Per token, per project, per region.', 'Mei Tanaka', 'COO, Vesper AI', '1517841905240-472988babdf9'],
+      ['We connected three clouds in a weekend. <b>Mean time to a verdict dropped from hours to under a minute</b> and the night shift finally got quiet.', 'Priya Raman', 'CISO, Northwind', '1494790108377-be9c29b29330', 1],
+      ['Model Guard paid for itself. Risky prompts are stopped before they reach the model, and we cut exposure 48% in the first month.', 'Marcus Lee', 'CTO, Kite Labs', '1500648767791-00dcc994a43e'],
+      ['I keep waiting for the alert queue. The containment happens first.', 'Sofia Alvarez', 'Staff Engineer, Helix', '1438761681033-6461ffad8d80'],
+      ['Our AI assistants in Jakarta used to leave data questions unanswered for a day. Now residency and detection are <b>in the same region.</b>', 'Arif Hakim', 'Founder, Monogram', '1507003211169-0a1dd7228f2d'],
+      ['Aladdin is the first vendor our security review approved in one meeting. Zero retention on prompts and alerts is why.', 'Hannah Becker', 'VP Engineering, Arcadia', '1534528741775-53994a69daeb'],
+      ['A credential-stuffing wave hit overnight and sensors were already in the right regions <b>ten minutes early.</b>', 'Tom Okafor', 'Detection Lead, Quanta', '1506794778202-cad84cf45f1d', 1],
+      ['The trace showed a 600-token system prompt that could read production secrets. We closed it the same day.', 'Lena Novak', 'Security Engineer, Vesper', '1544005313-94ddf0286df2'],
+      ['We kept our SIEM. Aladdin just gave it cloud paths and model calls it never had.', 'Diego Castro', 'Engineer, Parallel', '1472099645785-5658abf4ff4e'],
+      ['Finally a bill I can explain: detection, model guard, and the regions they ran in.', 'Mei Tanaka', 'COO, Vesper', '1517841905240-472988babdf9'],
     ];
     const card = ([p, n, r, img, big]) => `<figure class="quote${big ? ' big' : ''}"><p>${p}</p><footer><img src="https://images.unsplash.com/photo-${img}?w=80&h=80&fit=crop&crop=faces" alt="" loading="lazy"><div>${n}<span>${r}</span></div></footer></figure>`;
     const cols = $('#cols');
